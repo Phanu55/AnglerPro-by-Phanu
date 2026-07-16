@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnglerPro | ร้านอุปกรณ์ตกปลาระดับมืออาชีพ</title>
+    <meta name="description"
+        content="จำหน่ายเบ็ดตกปลา รอกตกปลา เหยื่อปลอม และอาหารปลาเกรดพรีเมียม ครบวงจรสำหรับคนรักการตกปลา พร้อมโปรโมชั่นส่วนลดพิเศษ!">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Kanit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="#" class="logo" id="logo">
+                <span class="logo-accent">Angler</span>Pro
+            </a>
+
+            <nav class="main-nav" id="main-nav">
+                <ul>
+                    <li><a href="#" class="nav-link active" data-filter="all">หน้าแรก</a></li>
+                    <li><a href="#" class="nav-link" data-filter="rod">คันเบ็ด</a></li>
+                    <li><a href="#" class="nav-link" data-filter="reel">รอกตกปลา</a></li>
+                    <li><a href="#" class="nav-link" data-filter="lure">เหยื่อปลอม</a></li>
+                    <li><a href="#" class="nav-link" data-filter="bait">อาหารตกปลา</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" placeholder="ค้นหาอุปกรณ์ตกปลา..." id="search-input">
+                    <button class="search-btn" id="search-btn" aria-label="Search">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Auth Buttons / User Menu -->
+                <div class="auth-area" id="auth-area">
+                    <!-- แสดงเมื่อยังไม่ล็อกอิน -->
+                    <div id="auth-guest-btns">
+                        <button class="btn-auth btn-login" id="open-login-btn">เข้าสู่ระบบ</button>
+                        <button class="btn-auth btn-register" id="open-register-btn">สมัครสมาชิก</button>
+                    </div>
+                    <!-- แสดงเมื่อล็อกอินแล้ว -->
+                    <div id="auth-user-menu" class="user-menu hidden">
+                        <button class="user-avatar-btn" id="user-avatar-btn">
+                            <div class="user-avatar" id="user-avatar-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                    <circle cx="12" cy="7" r="4" />
+                                </svg>
+                            </div>
+                            <span id="user-display-name">ผู้ใช้</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                        <div class="user-dropdown" id="user-dropdown">
+                            <div class="dropdown-header">
+                                <span id="dropdown-user-email"></span>
+                            </div>
+                            <a href="#" class="dropdown-item" id="view-orders-btn">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    <polyline points="14 2 14 8 20 8" />
+                                </svg>
+                                ประวัติการสั่งซื้อ
+                            </a>
+                            <button class="dropdown-item dropdown-logout" id="logout-btn">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                    <polyline points="16 17 21 12 16 7" />
+                                    <line x1="21" y1="12" x2="9" y2="12" />
+                                </svg>
+                                ออกจากระบบ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="cart-btn" id="cart-btn" aria-label="Shopping Cart">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobile-nav-drawer">
+        <button class="mobile-nav-close" id="mobile-nav-close" aria-label="Close Menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <ul class="mobile-menu">
+            <li><a href="#" class="mobile-nav-link active" data-filter="all">หน้าแรก</a></li>
+            <li><a href="#" class="mobile-nav-link" data-filter="rod">คันเบ็ด</a></li>
+            <li><a href="#" class="mobile-nav-link" data-filter="reel">รอกตกปลา</a></li>
+            <li><a href="#" class="mobile-nav-link" data-filter="lure">เหยื่อปลอม</a></li>
+            <li><a href="#" class="mobile-nav-link" data-filter="bait">อาหารตกปลา</a></li>
+        </ul>
+    </div>
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
+
+    <!-- Hero Section for Advertisement -->
+    <section class="hero-section" id="hero-section">
+        <div class="hero-bg"
+            style="background-image: linear-gradient(to right, rgba(11, 37, 69, 0.9) 30%, rgba(11, 37, 69, 0.2) 100%), url('images/hero-banner.png');">
+        </div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <span class="hero-tag">PROMOTION OF THE MONTH</span>
+                <h1 class="hero-title">ปลดปล่อยจิตวิญญาณ<br>นักล่ากับอุปกรณ์ระดับโปร</h1>
+                <p class="hero-subtitle">พบกับขบวนสินค้าลดราคาพิเศษสูงสุดถึง 30% ทั้งคันเบ็ด รอกสายแกร่ง
+                    เหยื่อปลอมเสมือนจริง และเหยื่อป่นสูตรเฉพาะตัว!</p>
+                <div class="hero-actions">
+                    <a href="#new-arrivals" class="btn btn-primary" id="hero-shop-btn">ช้อปเลยตอนนี้</a>
+                    <a href="#categories" class="btn btn-outline" id="hero-info-btn">ดูหมวดหมู่สินค้า</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">หมวดหมู่แนะนำ</h2>
+                <p class="section-subtitle">เลือกช้อปตามประเภทอุปกรณ์ที่เหมาะสมสำหรับการใช้งานของคุณ</p>
+            </div>
+
+            <div class="categories-grid">
+                <div class="category-card" data-category="rod">
+                    <div class="category-visual">
+                        <img src="images/rod-premium.png" alt="คันเบ็ดตกปลา" loading="lazy">
+                    </div>
+                    <h3>คันเบ็ดตกปลา</h3>
+                    <p>คาร์บอน แกร่ง เหนียวพิเศษ</p>
+                    <span class="category-link">ดูสินค้าทั้งหมด &rarr;</span>
+                </div>
+
+                <div class="category-card" data-category="reel">
+                    <div class="category-visual">
+                        <img src="images/reel-spinning.png" alt="รอกตกปลา" loading="lazy">
+                    </div>
+                    <h3>รอกตกปลา</h3>
+                    <p>สปินนิ่ง เบทคาสติ้ง ไหลลื่น</p>
+                    <span class="category-link">ดูสินค้าทั้งหมด &rarr;</span>
+                </div>
+
+                <div class="category-card" data-category="lure">
+                    <div class="category-visual">
+                        <img src="images/lure-crankbait.png" alt="เหยื่อปลอม" loading="lazy">
+                    </div>
+                    <h3>เหยื่อปลอม</h3>
+                    <p>ดีไซน์เสมือนจริง แอ็กชันสุดพริ้ว</p>
+                    <span class="category-link">ดูสินค้าทั้งหมด &rarr;</span>
+                </div>
+
+                <div class="category-card" data-category="bait">
+                    <div class="category-visual">
+                        <img src="images/bait-groundbait.png" alt="อาหารตกปลา" loading="lazy">
+                    </div>
+                    <h3>อาหารตกปลา</h3>
+                    <p>สูตรเข้มข้น เรียกฝูงปลาได้รวดเร็ว</p>
+                    <span class="category-link">ดูสินค้าทั้งหมด &rarr;</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fishing Gear Image Gallery -->
+    <section class="image-gallery-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">ภาพสินค้าแนะนำสำหรับนักตกปลา</h2>
+                <p class="section-subtitle">คันเบ็ด เหยื่อตกปลา และเหยื่อปลอมที่เลือกมาอย่างดีเพื่อให้คุณเห็นภาพรวมของร้านเราแบบชัดเจน</p>
+            </div>
+
+            <div class="image-gallery-grid">
+                <article class="image-feature-card">
+                    <img src="images/rod-premium.png" alt="คันเบ็ดตกปลา" loading="lazy">
+                    <div class="image-feature-content">
+                        <span class="showcase-tag">คันเบ็ด</span>
+                        <h3>คันเบ็ดคาร์บอนระดับพรีเมียม</h3>
+                        <p>คันเบ็ดที่ออกแบบมาให้ยกตัวได้ดี และทนทานต่อการใช้งานทุกสภาพ</p>
+                    </div>
+                </article>
+
+                <article class="image-feature-card">
+                    <img src="images/lure-crankbait.png" alt="เหยื่อปลอม" loading="lazy">
+                    <div class="image-feature-content">
+                        <span class="showcase-tag">เหยื่อปลอม</span>
+                        <h3>ลูร์ปลอมแอ็กชันลื่นไหล</h3>
+                        <p>ดีไซน์เสมือนจริงและตอบสนองได้ดีเพื่อดึงปลาตามใจคุณ</p>
+                    </div>
+                </article>
+
+                <article class="image-feature-card">
+                    <img src="images/bait-groundbait.png" alt="เหยื่อตกปลา" loading="lazy">
+                    <div class="image-feature-content">
+                        <span class="showcase-tag">เหยื่อตกปลา</span>
+                        <h3>เหยื่อและอาหารปลาสูตรพิเศษ</h3>
+                        <p>ช่วยเพิ่มความน่าสนใจให้กับฝูงปลาและยกระดับประสบการณ์การตกปลา</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Showcase -->
+    <section class="featured-showcase-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">คอลเลกชันยอดนิยมสำหรับนักตกปลา</h2>
+                <p class="section-subtitle">อุปกรณ์ตกปลา เหยื่อตกปลา และเหยื่อปลอมที่คัดสรรมาให้น่าสนใจและพร้อมล่าทุกสภาพน้ำ</p>
+            </div>
+
+            <div class="showcase-grid">
+                <article class="showcase-card showcase-card-large">
+                    <img src="images/rod-premium.png" alt="คันเบ็ดตกปลา" loading="lazy">
+                    <div class="showcase-overlay">
+                        <span class="showcase-tag">คันเบ็ดพรีเมียม</span>
+                        <h3>คันเบ็ดคาร์บอนแรงสูง</h3>
+                        <p>แม่นยำและทนทาน เหมาะกับการล่าใหญ่ทั้งในน้ำจืดและน้ำกร่อย</p>
+                    </div>
+                </article>
+
+                <article class="showcase-card">
+                    <img src="images/reel-spinning.png" alt="รอกตกปลา" loading="lazy">
+                    <div class="showcase-overlay">
+                        <span class="showcase-tag">รอกตกปลา</span>
+                        <h3>รอกสปินนิ่งลื่นสุด</h3>
+                        <p>ใช้งานง่ายและตอบสนองไวสำหรับการลากเหยื่อ</p>
+                    </div>
+                </article>
+
+                <article class="showcase-card">
+                    <img src="images/lure-crankbait.png" alt="เหยื่อปลอม" loading="lazy">
+                    <div class="showcase-overlay">
+                        <span class="showcase-tag">เหยื่อปลอม</span>
+                        <h3>ลูร์ปลอมแอ็กชันโดดเด่น</h3>
+                        <p>ดีไซน์เสมือนจริงช่วยดึงปลาตอบสนองอย่างรวดเร็ว</p>
+                    </div>
+                </article>
+
+                <article class="showcase-card">
+                    <img src="images/bait-groundbait.png" alt="อาหารตกปลา" loading="lazy">
+                    <div class="showcase-overlay">
+                        <span class="showcase-tag">เหยื่ออาหารปลา</span>
+                        <h3>อาหารปลาน้ำจืดสูตรพิเศษ</h3>
+                        <p>เรียกฝูงปลามาเยอะขึ้นด้วยกลิ่นหอมและความเข้มข้น</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Arrivals / Products Section -->
+    <section class="products-section" id="new-arrivals">
+        <div class="container">
+            <div class="section-header-flex">
+                <div>
+                    <h2 class="section-title">สินค้าแนะนำทั้งหมด</h2>
+                    <p class="section-subtitle">ครบทุกหมวด คันเบ็ด รอก เหยื่อปลอม และเหยื่อตกปลา — <strong id="product-count">12</strong> รายการพร้อมส่ง</p>
+                </div>
+                <!-- Filter Tabs -->
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all" id="filter-all">ทั้งหมด</button>
+                    <button class="filter-tab" data-filter="rod" id="filter-rod">คันเบ็ด</button>
+                    <button class="filter-tab" data-filter="reel" id="filter-reel">รอก</button>
+                    <button class="filter-tab" data-filter="lure" id="filter-lure">เหยื่อปลอม</button>
+                    <button class="filter-tab" data-filter="bait" id="filter-bait">อาหารตกปลา</button>
+                </div>
+            </div>
+
+            <!-- Products Grid - Dynamically rendered from Firebase Firestore -->
+            <div class="products-grid" id="products-grid">
+                <!-- สินค้าจะถูก render โดย app.js จาก Firebase Firestore -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad/Promo Banner Section -->
+    <section class="banner-promo-section">
+        <div class="container">
+            <div class="banner-promo-card">
+                <div class="banner-promo-content">
+                    <span class="badge-new">NEW MEMBERS</span>
+                    <h2>สมัครสมาชิกคลับเพื่อรับสิทธิประโยชน์</h2>
+                    <p>รับส่วนลดทันที 10% สำหรับการสั่งซื้อครั้งแรก
+                        พร้อมสิทธิ์เข้าร่วมทริปตกปลาประจำปีและข่าวสารผลิตภัณฑ์ใหม่ก่อนใคร!</p>
+                    <div class="newsletter-form">
+                        <button class="btn btn-gold" id="promo-register-btn"
+                            onclick="document.getElementById('open-register-btn').click()">สมัครสมาชิกตอนนี้</button>
+                    </div>
+                </div>
+                <div class="banner-promo-visual">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="geometric-shape">
+                        <path fill="#EE9B00"
+                            d="M44.7,-76.3C57.4,-68.8,67,-56.3,74.5,-42.6C82,-29,87.4,-14.5,88.7,0.7C90,16,87.1,31.9,79.8,45.8C72.6,59.7,60.9,71.5,47,78.2C33.1,84.9,16.5,86.5,0.2,86.2C-16.1,85.9,-32.2,83.7,-46.8,77.4C-61.4,71,-74.6,60.5,-82.7,46.9C-90.8,33.4,-93.8,16.7,-93.8,0C-93.7,-16.7,-90.6,-33.4,-82.5,-47.1C-74.4,-60.8,-61.2,-71.4,-46.8,-78C-32.4,-84.6,-16.2,-87.3,-0.1,-87.1C16,-86.9,32,-83.8,44.7,-76.3Z"
+                            transform="translate(100 100)" />
+                    </svg>
+                    <div class="promo-text">10% OFF</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col brand-col">
+                <a href="#" class="footer-logo">
+                    <span class="logo-accent">Angler</span>Pro
+                </a>
+                <p class="brand-desc">เราเป็นผู้จัดจำหน่ายอุปกรณ์ตกปลาคุณภาพนำเข้าจากญี่ปุ่นและอเมริกา
+                    คัดสรรสิ่งที่ดีที่สุดเพื่อตอบสนองความต้องการของนักตกปลาทุกระดับฝีมือ</p>
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="YouTube">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z">
+                            </path>
+                            <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col links-col">
+                <h3>ลิงก์ด่วน</h3>
+                <ul>
+                    <li><a href="#new-arrivals">สินค้ามาใหม่</a></li>
+                    <li><a href="#categories">หมวดหมู่แนะนำ</a></li>
+                    <li><a href="#">โปรโมชั่นประจำเดือน</a></li>
+                    <li><a href="#">บทความตกปลา</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col support-col">
+                <h3>การบริการลูกค้า</h3>
+                <ul>
+                    <li><a href="#">วิธีสั่งซื้อและชำระเงิน</a></li>
+                    <li><a href="#">นโยบายการจัดส่งสินค้า</a></li>
+                    <li><a href="#">นโยบายการรับประกันและการคืนสินค้า</a></li>
+                    <li><a href="#">คำถามที่พบบ่อย (FAQs)</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col contact-col">
+                <h3>ข้อมูลการติดต่อ</h3>
+                <ul class="contact-info">
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        <span>123 ถนนสุขุมวิท แขวงคลองเตย เขตคลองเตย กรุงเทพฯ 10110</span>
+                    </li>
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                            </path>
+                        </svg>
+                        <span>02-123-4567, 081-234-5678</span>
+                    </li>
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                            </path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <span>support@anglerpro.com</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container bottom-flex">
+                <p>&copy; 2026 AnglerPro Store. สงวนลิขสิทธิ์ทั้งหมด.</p>
+                <div class="payment-methods">
+                    <span class="payment-method-card">VISA</span>
+                    <span class="payment-method-card">Mastercard</span>
+                    <span class="payment-method-card">TrueMoney</span>
+                    <span class="payment-method-card">PromptPay</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================
+         MODALS & OVERLAYS
+         ===================================================== -->
+
+    <!-- Quick View Product Modal -->
+    <div class="modal" id="quick-view-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close-btn" aria-label="Close Details">&times;</button>
+            <div class="modal-body-grid">
+                <div class="modal-image-col">
+                    <img src="" alt="" id="modal-product-img">
+                </div>
+                <div class="modal-info-col">
+                    <span class="modal-category" id="modal-product-cat">หมวดหมู่</span>
+                    <h2 class="modal-title" id="modal-product-title">ชื่อสินค้า</h2>
+                    <div class="modal-price-row">
+                        <span class="modal-price-discounted" id="modal-product-discounted">฿0</span>
+                        <span class="modal-price-original" id="modal-product-original">฿0</span>
+                        <span class="modal-discount-badge" id="modal-product-discount-pct">ลด 0%</span>
+                    </div>
+                    <div class="modal-divider"></div>
+                    <p class="modal-description" id="modal-product-desc">รายละเอียดสินค้าอย่างย่อ...</p>
+                    <div class="modal-specs">
+                        <h3>คุณสมบัติเด่น:</h3>
+                        <ul id="modal-product-specs">
+                            <li>วัสดุเกรดสูง</li>
+                            <li>ทนทาน</li>
+                        </ul>
+                    </div>
+                    <div class="modal-divider"></div>
+                    <div class="modal-actions-row">
+                        <div class="quantity-selector">
+                            <button class="qty-btn" id="qty-minus" aria-label="Decrease quantity">-</button>
+                            <input type="number" value="1" min="1" id="qty-input" aria-label="Quantity">
+                            <button class="qty-btn" id="qty-plus" aria-label="Increase quantity">+</button>
+                        </div>
+                        <button class="btn btn-primary btn-add-to-cart" id="modal-add-to-cart-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                            ใส่ตะกร้าสินค้า
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal (Login / Register) -->
+    <div class="modal" id="auth-modal">
+        <div class="modal-content auth-modal-content">
+            <button class="modal-close" id="auth-modal-close">&times;</button>
+
+            <!-- Login Tab -->
+            <div id="auth-login-panel" class="auth-panel">
+                <div class="auth-header">
+                    <div class="auth-logo"><span class="logo-accent">Angler</span>Pro</div>
+                    <h2>เข้าสู่ระบบ</h2>
+                    <p>ยินดีต้อนรับกลับมา นักตกปลา!</p>
+                </div>
+                <form id="login-form" class="auth-form" novalidate>
+                    <div class="form-group">
+                        <label for="login-email">อีเมล</label>
+                        <div class="input-icon-wrap">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                <polyline points="22,6 12,13 2,6" />
+                            </svg>
+                            <input type="email" id="login-email" placeholder="your@email.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">รหัสผ่าน</label>
+                        <div class="input-icon-wrap">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                            </svg>
+                            <input type="password" id="login-password" placeholder="รหัสผ่าน" required>
+                        </div>
+                    </div>
+                    <div id="login-error" class="auth-error hidden"></div>
+                    <button type="submit" class="btn btn-primary btn-full" id="login-submit-btn">
+                        <span class="btn-text">เข้าสู่ระบบ</span>
+                        <span class="btn-loading hidden">กำลังเข้าสู่ระบบ...</span>
+                    </button>
+                </form>
+                <div class="auth-switch">
+                    ยังไม่มีบัญชี? <button class="auth-switch-btn" id="switch-to-register">สมัครสมาชิก</button>
+                </div>
+            </div>
+
+            <!-- Register Tab -->
+            <div id="auth-register-panel" class="auth-panel hidden">
+                <div class="auth-header">
+                    <div class="auth-logo"><span class="logo-accent">Angler</span>Pro</div>
+                    <h2>สมัครสมาชิก</h2>
+                    <p>เป็นสมาชิกรับสิทธิ์พิเศษทันที!</p>
+                </div>
+                <form id="register-form" class="auth-form" novalidate>
+                    <div class="form-group">
+                        <label for="register-name">ชื่อ-นามสกุล</label>
+                        <div class="input-icon-wrap">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                            </svg>
+                            <input type="text" id="register-name" placeholder="ชื่อของคุณ" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">อีเมล</label>
+                        <div class="input-icon-wrap">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                <polyline points="22,6 12,13 2,6" />
+                            </svg>
+                            <input type="email" id="register-email" placeholder="your@email.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">รหัสผ่าน</label>
+                        <div class="input-icon-wrap">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                            </svg>
+                            <input type="password" id="register-password" placeholder="อย่างน้อย 6 ตัวอักษร" required
+                                minlength="6">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm">ยืนยันรหัสผ่าน</label>
+                        <div class="input-icon-wrap">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                            </svg>
+                            <input type="password" id="register-confirm" placeholder="ยืนยันรหัสผ่านอีกครั้ง" required>
+                        </div>
+                    </div>
+                    <div id="register-error" class="auth-error hidden"></div>
+                    <button type="submit" class="btn btn-primary btn-full" id="register-submit-btn">
+                        <span class="btn-text">สมัครสมาชิก</span>
+                        <span class="btn-loading hidden">กำลังสร้างบัญชี...</span>
+                    </button>
+                </form>
+                <div class="auth-switch">
+                    มีบัญชีแล้ว? <button class="auth-switch-btn" id="switch-to-login">เข้าสู่ระบบ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-sidebar-header">
+            <h3>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <circle cx="9" cy="21" r="1" />
+                    <circle cx="20" cy="21" r="1" />
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                </svg>
+                ตะกร้าสินค้า (<span id="cart-item-count">0</span>)
+            </h3>
+            <button class="cart-close-btn" id="cart-close-btn">&times;</button>
+        </div>
+        <div class="cart-items-list" id="cart-items-list">
+            <!-- รายการสินค้าในตะกร้า -->
+        </div>
+        <div class="cart-sidebar-footer">
+            <div class="cart-total-row">
+                <span>ยอดรวมทั้งหมด</span>
+                <span class="cart-total-price" id="cart-total-price">฿0</span>
+            </div>
+            <button class="btn btn-primary btn-full btn-checkout" id="checkout-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                ดำเนินการสั่งซื้อ
+            </button>
+            <button class="btn btn-ghost btn-full" id="continue-shopping-btn">ช้อปต่อ</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkout-modal">
+        <div class="modal-content checkout-modal-content">
+            <button class="modal-close" id="checkout-modal-close">&times;</button>
+            <div id="checkout-panel">
+                <h2 class="checkout-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    สรุปการสั่งซื้อ
+                </h2>
+
+                <!-- Order Summary -->
+                <div class="checkout-order-summary" id="checkout-order-summary"></div>
+
+                <div class="checkout-divider"></div>
+
+                <!-- Shipping Info -->
+                <h3 class="checkout-section-title">ข้อมูลการจัดส่ง</h3>
+                <form id="checkout-form" class="checkout-form">
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="ship-name">ชื่อ-นามสกุล ผู้รับ</label>
+                            <input type="text" id="ship-name" placeholder="ชื่อ-นามสกุล" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ship-phone">เบอร์โทรศัพท์</label>
+                            <input type="tel" id="ship-phone" placeholder="08X-XXX-XXXX" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="ship-address">ที่อยู่จัดส่ง</label>
+                        <textarea id="ship-address" rows="2"
+                            placeholder="บ้านเลขที่ ซอย ถนน แขวง/ตำบล เขต/อำเภอ จังหวัด รหัสไปรษณีย์"
+                            required></textarea>
+                    </div>
+
+                    <div class="checkout-divider"></div>
+
+                    <!-- Payment Method -->
+                    <h3 class="checkout-section-title">วิธีชำระเงิน</h3>
+                    <div class="payment-options">
+                        <label class="payment-option" for="pay-promptpay">
+                            <input type="radio" name="payment" id="pay-promptpay" value="promptpay" checked>
+                            <span class="payment-option-body">
+                                <span class="payment-icon">💳</span>
+                                <span>PromptPay / พร้อมเพย์</span>
+                            </span>
+                        </label>
+                        <label class="payment-option" for="pay-cod">
+                            <input type="radio" name="payment" id="pay-cod" value="cod">
+                            <span class="payment-option-body">
+                                <span class="payment-icon">💵</span>
+                                <span>เก็บเงินปลายทาง (COD)</span>
+                            </span>
+                        </label>
+                        <label class="payment-option" for="pay-transfer">
+                            <input type="radio" name="payment" id="pay-transfer" value="transfer">
+                            <span class="payment-option-body">
+                                <span class="payment-icon">🏦</span>
+                                <span>โอนเงินผ่านธนาคาร</span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="checkout-total-box">
+                        <div class="checkout-total-row">
+                            <span>ยอดสินค้า</span>
+                            <span id="co-subtotal">฿0</span>
+                        </div>
+                        <div class="checkout-total-row">
+                            <span>ค่าจัดส่ง</span>
+                            <span class="text-green">ฟรี!</span>
+                        </div>
+                        <div class="checkout-total-row checkout-grand-total">
+                            <span>ยอดรวมสุทธิ</span>
+                            <span id="co-total">฿0</span>
+                        </div>
+                    </div>
+
+                    <div id="checkout-error" class="auth-error hidden"></div>
+                    <button type="submit" class="btn btn-primary btn-full btn-place-order" id="place-order-btn">
+                        <span class="btn-text">✅ ยืนยันการสั่งซื้อ</span>
+                        <span class="btn-loading hidden">กำลังดำเนินการ...</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Order Success -->
+            <div id="order-success-panel" class="hidden">
+                <div class="order-success">
+                    <div class="success-icon">✅</div>
+                    <h2>สั่งซื้อสำเร็จ!</h2>
+                    <p>ขอบคุณที่สั่งซื้อสินค้ากับ AnglerPro</p>
+                    <p class="order-id-display">หมายเลขคำสั่งซื้อ: <strong id="order-id-text"></strong></p>
+                    <p class="order-note">เราจะจัดส่งสินค้าภายใน 1-3 วันทำการ</p>
+                    <button class="btn btn-primary" id="order-done-btn">กลับหน้าหลัก</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="cart-toast">เพิ่มสินค้าลงในตะกร้าเรียบร้อยแล้ว!</div>
+
+    <!-- Javascript (ES Module - Firebase CDN) -->
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
